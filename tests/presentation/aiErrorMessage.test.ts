@@ -1,5 +1,16 @@
 import { aiErrorMessage } from '@presentation/aiErrorMessage';
-import { GeminiAccessError, type GeminiAccessReason } from '@shared/errors/AppError';
+import {
+  AIGenerationError,
+  EmptyAIResponseError,
+  GeminiAccessError,
+  type GeminiAccessReason,
+  InvalidAIResponseError,
+  InvalidApiKeyError,
+  MissingApiKeyError,
+  NetworkError,
+  ProviderUnavailableError,
+  RateLimitError,
+} from '@shared/errors/AppError';
 import { I18n, type ILocalePreference, LOCALES, type Locale } from '@shared/i18n';
 import { describe, expect, it } from 'vitest';
 
@@ -37,5 +48,34 @@ describe.each(LOCALES)('aiErrorMessage for Gemini access errors (%s)', (locale) 
     expect(disabled).toContain('console.cloud.google.com/apis/library/generativelanguage');
     expect(billing).toContain('console.cloud.google.com/billing');
     expect(restricted).toContain('console.cloud.google.com/apis/credentials');
+  });
+});
+
+describe('aiErrorMessage per error kind', () => {
+  const i18n = {
+    t: (key: string, vars?: object) => `${key}|${JSON.stringify(vars ?? {})}`,
+  } as I18n;
+  const message = (err: unknown) => aiErrorMessage(err, i18n, 'fallback.key');
+
+  it.each([
+    [new MissingApiKeyError('openai'), 'error.ai.missingKey|{"provider":"openai"}'],
+    [new InvalidApiKeyError('gemini'), 'error.ai.invalidKey|{"provider":"gemini"}'],
+    [new GeminiAccessError('billingDisabled'), 'error.ai.gemini.billingDisabled|{}'],
+    [new RateLimitError('anthropic'), 'error.ai.rateLimit|{"provider":"anthropic"}'],
+    [
+      new ProviderUnavailableError('openai', 503),
+      'error.ai.providerUnavailable|{"provider":"openai","status":503}',
+    ],
+    [new NetworkError('gemini'), 'error.ai.network|{"provider":"gemini"}'],
+    [new InvalidAIResponseError('openai', 'bad'), 'error.ai.invalidResponse|{"provider":"openai"}'],
+    [new EmptyAIResponseError('anthropic'), 'error.ai.empty|{"provider":"anthropic"}'],
+    [new AIGenerationError('All were Duplicates'), 'error.ai.allDuplicates|{}'],
+    [new AIGenerationError('The model returned No Cards'), 'error.ai.noCards|{}'],
+    [new AIGenerationError('no cards at all'), 'error.ai.noCards|{}'],
+    [new AIGenerationError('something else'), 'something else'],
+    [new Error('plain'), 'plain'],
+    ['not an error', 'fallback.key|{}'],
+  ])('maps %s', (err, expected) => {
+    expect(message(err)).toBe(expected);
   });
 });
