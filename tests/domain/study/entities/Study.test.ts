@@ -84,3 +84,28 @@ describe('recordDailyActivity', () => {
     expect(day2.dailyHistory?.map((d) => d.date)).toEqual(['2026-05-20', '2026-05-21']);
   });
 });
+
+describe('Study aggregate targeting', () => {
+  it('replaceCard only touches the card with the matching id', () => {
+    const first = createCard({ front: 'first', back: 'a' });
+    const second = createCard({ front: 'second', back: 'b' });
+    const study = createStudy(someWorkflow(), [first, second]);
+    const next = replaceCard(study, { ...second, front: 'changed' });
+    expect(next.cards[0]).toBe(first);
+    expect(next.cards[1]?.front).toBe('changed');
+  });
+
+  it('recordDailyActivity only touches the entry of the given day', () => {
+    const study = createStudy(someWorkflow(), []);
+    const two = recordDailyActivity(
+      recordDailyActivity(study, '2026-05-20', { reviewed: 1, learnedTransitions: 1 }),
+      '2026-05-21',
+      { reviewed: 2, learnedTransitions: 0 },
+    );
+    const next = recordDailyActivity(two, '2026-05-21', { reviewed: 3, learnedTransitions: 1 });
+    expect(next.dailyHistory).toEqual([
+      { date: '2026-05-20', reviewed: 1, learnedTransitions: 1 },
+      { date: '2026-05-21', reviewed: 5, learnedTransitions: 1 },
+    ]);
+  });
+});

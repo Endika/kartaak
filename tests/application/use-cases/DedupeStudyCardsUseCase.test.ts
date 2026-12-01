@@ -3,7 +3,7 @@ import { applyReview, createCard } from '@domain/study/entities/Card';
 import { createStudy } from '@domain/study/entities/Study';
 import { createWorkflow } from '@domain/study/value-objects/StudyWorkflow';
 import { InMemoryStudyRepository } from '@infrastructure/persistence/InMemoryStudyRepository';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 function aStudyWith(cards: ReturnType<typeof createCard>[]) {
   const workflow = createWorkflow({
@@ -77,11 +77,65 @@ describe('DedupeStudyCardsUseCase', () => {
     await repo.save(study);
 
     const before = await repo.findById(study.id);
+    const save = vi.spyOn(repo, 'save');
     const result = await new DedupeStudyCardsUseCase(repo).execute(study.id);
     expect(result.removed).toBe(0);
     expect(result.groupsCollapsed).toBe(0);
 
-    const after = await repo.findById(study.id);
-    expect(after?.lastUpdatedAt).toBe(before?.lastUpdatedAt);
+    expect(save).not.toHaveBeenCalled();
+    expect(result.study).toEqual(before);
+  });
+
+  it('prefers more reviews over more correct answers', async () => {
+    const heavy = { ...createCard({ front: 'a', back: 'b' }), reviewCount: 3, correctCount: 0 };
+    const lucky = { ...createCard({ front: 'A', back: 'B' }), reviewCount: 1, correctCount: 1 };
+    const study = aStudyWith([lucky, heavy]);
+    const repo = new InMemoryStudyRepository();
+    await repo.save(study);
+
+    const result = await new DedupeStudyCardsUseCase(repo).execute(study.id);
+    expect(result.study.cards.map((c) => c.id)).toEqual([heavy.id]);
+  });
+
+  it('on equal reviews prefers more correct answers over the earlier card', async () => {
+    const early = {
+      ...createCard({ front: 'a', back: 'b' }),
+      reviewCount: 2,
+      correctCount: 0,
+      createdAt: '2026-01-01T00:00:00Z',
+    };
+    const better = {
+      ...createCard({ front: 'A', back: 'B' }),
+      reviewCount: 2,
+      correctCount: 2,
+      createdAt: '2026-05-01T00:00:00Z',
+    };
+    const study = aStudyWith([early, better]);
+    const repo = new InMemoryStudyRepository();
+    await repo.save(study);
+
+    const result = await new DedupeStudyCardsUseCase(repo).execute(study.id);
+    expect(result.study.cards.map((c) => c.id)).toEqual([better.id]);
+  });
+
+  it('reports every collapsed group and the cards removed from groups larger than two', async () => {
+    const study = aStudyWith([
+      createCard({ front: 'a', back: 'b' }),
+      createCard({ front: 'A', back: 'B' }),
+      createCard({ front: 'a!', back: 'b' }),
+      createCard({ front: 'x', back: 'y' }),
+      createCard({ front: 'X', back: 'Y' }),
+    ]);
+    const repo = new InMemoryStudyRepository();
+    await repo.save(study);
+    const useCase = new DedupeStudyCardsUseCase(repo);
+
+    expect(await useCase.preview(study.id)).toEqual({
+      totalCards: 5,
+      uniqueGroups: 2,
+      duplicatesToRemove: 3,
+    });
+    const result = await useCase.execute(study.id);
+    expect(result).toMatchObject({ removed: 3, groupsCollapsed: 2 });
   });
 });

@@ -111,3 +111,54 @@ describe('computeStats — aggregates', () => {
     expect(stats.avgPerActiveDay).toBe(5);
   });
 });
+
+describe('computeStats — details', () => {
+  it('empty history gives zero average, no best day and no days studied', () => {
+    const stats = computeStats(emptyStudy());
+    expect(stats.avgPerActiveDay).toBe(0);
+    expect(stats.bestDay).toBeNull();
+    expect(stats.daysStudiedTotal).toBe(0);
+    expect(stats.reviewedLast30Days).toBe(0);
+  });
+
+  it('daily lists the window oldest first with each day learnedTransitions', () => {
+    let study = emptyStudy();
+    study = recordDailyActivity(study, dayKeyAt(-1), { reviewed: 2, learnedTransitions: 1 });
+    const { daily } = computeStats(study, 3);
+    expect(daily).toEqual([
+      { date: dayKeyAt(-2), reviewed: 0, learnedTransitions: 0 },
+      { date: dayKeyAt(-1), reviewed: 2, learnedTransitions: 1 },
+      { date: dayKeyAt(0), reviewed: 0, learnedTransitions: 0 },
+    ]);
+  });
+
+  it('rounds the average to one decimal', () => {
+    let study = emptyStudy();
+    study = recordDailyActivity(study, dayKeyAt(-1), { reviewed: 4, learnedTransitions: 0 });
+    study = recordDailyActivity(study, dayKeyAt(-2), { reviewed: 3, learnedTransitions: 0 });
+    study = recordDailyActivity(study, dayKeyAt(-3), { reviewed: 3, learnedTransitions: 0 });
+    expect(computeStats(study).avgPerActiveDay).toBe(3.3);
+  });
+
+  it('keeps the earliest recorded day when several days tie for best', () => {
+    let study = emptyStudy();
+    study = recordDailyActivity(study, dayKeyAt(-9), { reviewed: 5, learnedTransitions: 0 });
+    study = recordDailyActivity(study, dayKeyAt(-3), { reviewed: 5, learnedTransitions: 0 });
+    expect(computeStats(study).bestDay).toEqual({ date: dayKeyAt(-9), reviewed: 5 });
+  });
+
+  it('a recorded but empty today does not hide the streak ending yesterday', () => {
+    let study = emptyStudy();
+    study = recordDailyActivity(study, dayKeyAt(0), { reviewed: 0, learnedTransitions: 0 });
+    study = recordDailyActivity(study, dayKeyAt(-1), { reviewed: 2, learnedTransitions: 0 });
+    expect(computeStats(study).streakDays).toBe(1);
+  });
+
+  it('caps the streak at 365 days', () => {
+    let study = emptyStudy();
+    for (let i = 0; i < 400; i++) {
+      study = recordDailyActivity(study, dayKeyAt(-i), { reviewed: 1, learnedTransitions: 0 });
+    }
+    expect(computeStats(study).streakDays).toBe(365);
+  });
+});
