@@ -1,9 +1,9 @@
+import { applyReview, createCard } from '@domain/study/entities/Card';
+import { createStudy, recordDailyActivity, type Study } from '@domain/study/entities/Study';
+import { computeStats } from '@domain/study/services/studyStats';
+import { createWorkflow } from '@domain/study/value-objects/StudyWorkflow';
 import { dayKeyAt } from '@shared/utils/clock';
 import { describe, expect, it } from 'vitest';
-import { applyReview, createCard } from '../../entities/Card';
-import { createStudy, recordDailyActivity, type Study } from '../../entities/Study';
-import { createWorkflow } from '../../value-objects/StudyWorkflow';
-import { computeStats } from '../studyStats';
 
 function emptyStudy(): Study {
   const workflow = createWorkflow({

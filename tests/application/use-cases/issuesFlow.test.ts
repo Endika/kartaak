@@ -1,13 +1,13 @@
+import { ApplyIssueResolutionUseCase } from '@application/use-cases/ApplyIssueResolutionUseCase';
+import { GenerateFullStudyUseCase } from '@application/use-cases/GenerateFullStudyUseCase';
+import { MarkCardIssueUseCase } from '@application/use-cases/MarkCardIssueUseCase';
+import { ResolveIssueWithAIUseCase } from '@application/use-cases/ResolveIssueWithAIUseCase';
+import { UpdateIssueStatusUseCase } from '@application/use-cases/UpdateIssueStatusUseCase';
 import type { IIssueResolverService } from '@domain/ai-generation/services/IIssueResolverService';
 import { createWorkflow } from '@domain/study/value-objects/StudyWorkflow';
 import { InMemoryStudyRepository } from '@infrastructure/persistence/InMemoryStudyRepository';
 import { ValidationError } from '@shared/errors/AppError';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ApplyIssueResolutionUseCase } from '../ApplyIssueResolutionUseCase';
-import { GenerateFullStudyUseCase } from '../GenerateFullStudyUseCase';
-import { MarkCardIssueUseCase } from '../MarkCardIssueUseCase';
-import { ResolveIssueWithAIUseCase } from '../ResolveIssueWithAIUseCase';
-import { UpdateIssueStatusUseCase } from '../UpdateIssueStatusUseCase';
 import { FakeCardGenerator } from './fakes';
 
 class FakeIssueResolver implements IIssueResolverService {

@@ -1,7 +1,7 @@
+import { aiErrorMessage } from '@presentation/aiErrorMessage';
 import { GeminiAccessError, type GeminiAccessReason } from '@shared/errors/AppError';
 import { I18n, type ILocalePreference, LOCALES, type Locale } from '@shared/i18n';
 import { describe, expect, it } from 'vitest';
-import { aiErrorMessage } from '../aiErrorMessage';
 
 class NoPreference implements ILocalePreference {
   load(): Locale | null {

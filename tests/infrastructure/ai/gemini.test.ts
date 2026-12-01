@@ -1,6 +1,8 @@
 import { createCard } from '@domain/study/entities/Card';
 import { createIssue } from '@domain/study/entities/CardIssue';
 import { type AIModelId, createWorkflow } from '@domain/study/value-objects/StudyWorkflow';
+import { GeminiCardGeneratorClient } from '@infrastructure/ai/clients/GeminiCardGeneratorClient';
+import { IssueResolverRouter } from '@infrastructure/ai/IssueResolverRouter';
 import type { IApiKeyStorage } from '@infrastructure/storage/ApiKeyStorage';
 import {
   GeminiAccessError,
@@ -8,8 +10,6 @@ import {
   ProviderUnavailableError,
 } from '@shared/errors/AppError';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GeminiCardGeneratorClient } from '../clients/GeminiCardGeneratorClient';
-import { IssueResolverRouter } from '../IssueResolverRouter';
 
 // AI Studio auth key format since 2026-05-28: "AQ." prefix, 53 characters.
 const AQ_KEY = `AQ.${'Ab1-_x'.repeat(8)}zz`;

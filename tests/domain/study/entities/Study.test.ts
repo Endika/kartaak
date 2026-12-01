@@ -1,7 +1,12 @@
+import { createCard } from '@domain/study/entities/Card';
+import {
+  appendCards,
+  createStudy,
+  recordDailyActivity,
+  replaceCard,
+} from '@domain/study/entities/Study';
+import { createWorkflow } from '@domain/study/value-objects/StudyWorkflow';
 import { describe, expect, it } from 'vitest';
-import { createWorkflow } from '../../value-objects/StudyWorkflow';
-import { createCard } from '../Card';
-import { appendCards, createStudy, recordDailyActivity, replaceCard } from '../Study';
 
 function someWorkflow() {
   return createWorkflow({

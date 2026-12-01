@@ -1,6 +1,6 @@
+import { createCard } from '@domain/study/entities/Card';
+import { dedupeCards } from '@domain/study/services/cardDeduplication';
 import { describe, expect, it } from 'vitest';
-import { createCard } from '../../entities/Card';
-import { dedupeCards } from '../cardDeduplication';
 
 describe('dedupeCards', () => {
   it('removes exact duplicates within the candidate batch', () => {

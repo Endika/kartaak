@@ -1,5 +1,5 @@
+import { LocalStorageApiKeyStorage } from '@infrastructure/storage/ApiKeyStorage';
 import { afterEach, describe, expect, it } from 'vitest';
-import { LocalStorageApiKeyStorage } from '../ApiKeyStorage';
 
 afterEach(() => {
   localStorage.clear();

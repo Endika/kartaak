@@ -1,9 +1,9 @@
+import { AddMoreCardsUseCase } from '@application/use-cases/AddMoreCardsUseCase';
+import { GenerateFullStudyUseCase } from '@application/use-cases/GenerateFullStudyUseCase';
 import { createWorkflow } from '@domain/study/value-objects/StudyWorkflow';
 import { InMemoryStudyRepository } from '@infrastructure/persistence/InMemoryStudyRepository';
 import { AIGenerationError } from '@shared/errors/AppError';
 import { describe, expect, it } from 'vitest';
-import { AddMoreCardsUseCase } from '../AddMoreCardsUseCase';
-import { GenerateFullStudyUseCase } from '../GenerateFullStudyUseCase';
 import { FakeCardGenerator } from './fakes';
 
 const workflow = createWorkflow({

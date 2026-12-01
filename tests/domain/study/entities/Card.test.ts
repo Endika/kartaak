@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import {
   applyReview,
   attachIssue,
@@ -7,8 +6,9 @@ import {
   editCardContent,
   pendingIssueCount,
   updateIssueInCard,
-} from '../Card';
-import { createIssue } from '../CardIssue';
+} from '@domain/study/entities/Card';
+import { createIssue } from '@domain/study/entities/CardIssue';
+import { describe, expect, it } from 'vitest';
 
 function newCard(): Card {
   return createCard({ front: '  Capital of France  ', back: '  Paris  ' });

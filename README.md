@@ -79,4 +79,4 @@ npm run test:run
 ```
 
 CI runs format:check, lint, type:check, test:run and the production build on every PR.
-All four gates cover the sources and the colocated `__tests__` alike.
+All four gates cover the sources and the `tests/` tree alike.
