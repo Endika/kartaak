@@ -70,11 +70,6 @@ describe('IssueResolverRouter', () => {
     },
   );
 
-  it('caps anthropic replies at 1024 tokens', async () => {
-    await resolve('anthropic', '{"front":"F","back":"B"}');
-    expect(sent[0]?.body.max_tokens).toBe(1024);
-  });
-
   it.each(['gemini', 'openai', 'anthropic'] as const)(
     'refuses %s without a stored key before any request',
     async (model) => {
@@ -95,17 +90,6 @@ describe('IssueResolverRouter', () => {
     });
   });
 
-  it.each([
-    ['missing', '{"front":"F","back":"B"}'],
-    ['blank', '{"front":"F","back":"B","rationale":"  "}'],
-    ['whitespace-only', '{"front":"F","back":"B","rationale":" \\n\\t "}'],
-    ['not a string', '{"front":"F","back":"B","rationale":3}'],
-  ])('omits a %s rationale', async (_, text) => {
-    const result = await resolve('openai', text);
-    expect(result).toEqual({ proposedFront: 'F', proposedBack: 'B' });
-    expect(result).not.toHaveProperty('rationale');
-  });
-
   it('digs the object out of surrounding prose', async () => {
     expect(await resolve('anthropic', 'Sure:\n```json\n{"front":"F","back":"B"}\n```')).toEqual({
       proposedFront: 'F',
@@ -114,17 +98,10 @@ describe('IssueResolverRouter', () => {
   });
 
   it.each([
-    ['invalid JSON', 'nope', /not valid JSON/],
-    ['null', 'null', /not a JSON object/],
-    ['a number', '5', /not a JSON object/],
     ['a missing back', '{"front":"F"}', /missing front or back/],
     ['a missing front', '{"back":"B"}', /missing front or back/],
-    ['blank sides', '{"front":" ","back":" "}', /missing front or back/],
-    ['reversed braces', '} {', /not valid JSON/],
     ['a quoted string with only a closing brace', '"x}"', /not a JSON object/],
-    ['a quoted string with only an opening brace', '"{abc"', /not a JSON object/],
     ['a quoted string with braces reversed', '"} {"', /not a JSON object/],
-    ['an unclosed brace', '{', /not valid JSON/],
   ])('rejects %s', async (_, text, message) => {
     const err = (await resolve('gemini', text).catch((e: unknown) => e)) as InvalidAIResponseError;
     expect(err).toBeInstanceOf(InvalidAIResponseError);

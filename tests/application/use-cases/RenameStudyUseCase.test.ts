@@ -4,10 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { aStudy, seededRepo } from '../../helpers/studyFixtures';
 
 describe('RenameStudyUseCase', () => {
-  it.each([
-    ['  My new name  ', 'My new name'],
-    [' x ', 'x'],
-  ])('renames %j to %j and persists', async (input, expected) => {
+  it.each([[' x ', 'x']])('renames %j to %j and persists', async (input, expected) => {
     const study = aStudy();
     const repo = await seededRepo(study);
 

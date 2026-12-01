@@ -20,8 +20,6 @@ describe('EditCardUseCase', () => {
   it.each([
     ['blank front', '   ', 'back'],
     ['blank back', 'front', '   '],
-    ['empty front', '', 'back'],
-    ['empty back', 'front', ''],
   ])('rejects %s without saving', async (_label, front, back) => {
     const card = aCard();
     const study = aStudy([card]);

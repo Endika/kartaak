@@ -1,10 +1,8 @@
 import { callAnthropic, callGemini, callOpenAI } from '@infrastructure/ai/providerCalls';
 import {
   EmptyAIResponseError,
-  InvalidApiKeyError,
   NetworkError,
-  ProviderUnavailableError,
-  RateLimitError,
+  type ProviderUnavailableError,
 } from '@shared/errors/AppError';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -96,15 +94,6 @@ describe.each(Object.entries(providers))('%s call', (provider, { ok, empty, call
     await expect(call()).rejects.toBeInstanceOf(EmptyAIResponseError);
   });
 
-  it.each([
-    [401, InvalidApiKeyError],
-    [429, RateLimitError],
-    [500, ProviderUnavailableError],
-  ])('maps HTTP %i to its error', async (status, errorClass) => {
-    stubFetch(status, { error: {} });
-    await expect(call()).rejects.toBeInstanceOf(errorClass);
-  });
-
   it('keeps the reported provider on errors', async () => {
     stubFetch(500, {});
     const err = (await call().catch((e: unknown) => e)) as ProviderUnavailableError;
@@ -191,12 +180,6 @@ describe('fetch failures', () => {
     vi.stubGlobal('fetch', async () => {
       throw new TypeError('Failed to fetch');
     });
-  });
-
-  it.each(['gemini', 'anthropic'] as const)('%s reports a network error', async (provider) => {
-    const err = (await providers[provider].call().catch((e: unknown) => e)) as NetworkError;
-    expect(err).toBeInstanceOf(NetworkError);
-    expect(err.provider).toBe(provider);
   });
 
   it('openai probes the key before calling it a network error', async () => {

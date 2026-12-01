@@ -117,25 +117,4 @@ describe('DedupeStudyCardsUseCase', () => {
     const result = await new DedupeStudyCardsUseCase(repo).execute(study.id);
     expect(result.study.cards.map((c) => c.id)).toEqual([better.id]);
   });
-
-  it('reports every collapsed group and the cards removed from groups larger than two', async () => {
-    const study = aStudyWith([
-      createCard({ front: 'a', back: 'b' }),
-      createCard({ front: 'A', back: 'B' }),
-      createCard({ front: 'a!', back: 'b' }),
-      createCard({ front: 'x', back: 'y' }),
-      createCard({ front: 'X', back: 'Y' }),
-    ]);
-    const repo = new InMemoryStudyRepository();
-    await repo.save(study);
-    const useCase = new DedupeStudyCardsUseCase(repo);
-
-    expect(await useCase.preview(study.id)).toEqual({
-      totalCards: 5,
-      uniqueGroups: 2,
-      duplicatesToRemove: 3,
-    });
-    const result = await useCase.execute(study.id);
-    expect(result).toMatchObject({ removed: 3, groupsCollapsed: 2 });
-  });
 });

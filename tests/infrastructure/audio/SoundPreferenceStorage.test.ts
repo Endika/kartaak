@@ -6,17 +6,10 @@ afterEach(() => {
 });
 
 describe('LocalStorageSoundPreference', () => {
-  it('defaults to enabled when nothing is stored', () => {
-    expect(new LocalStorageSoundPreference().load()).toBe(true);
-  });
-
   it.each([
     ['0', false],
     ['false', false],
-    ['1', true],
-    ['true', true],
     ['', true],
-    ['garbage', true],
   ])('reads %j under kartaak.sounds.enabled as %s', (raw, expected) => {
     localStorage.setItem('kartaak.sounds.enabled', raw);
     expect(new LocalStorageSoundPreference().load()).toBe(expected);

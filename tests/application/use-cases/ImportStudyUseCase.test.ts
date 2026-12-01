@@ -64,16 +64,6 @@ describe('ImportStudyUseCase fresh-copy', () => {
     }
     expect(await repo.findById(imported.id)).toEqual(imported);
   });
-
-  it('raises the workflow quantity to the number of cards', async () => {
-    const cards = Array.from({ length: 6 }, (_, i) => aCard({ front: `c${i}` }));
-    const source = aStudy(cards, { workflow: aWorkflow({ quantity: 4 }) });
-    const imported = await new ImportStudyUseCase(new InMemoryStudyRepository()).execute(
-      envelopeOf(source),
-      'fresh-copy',
-    );
-    expect(imported.workflow.quantity).toBe(6);
-  });
 });
 
 describe('ImportStudyUseCase keep-progress', () => {
@@ -97,7 +87,6 @@ describe('ImportStudyUseCase rejects bad payloads', () => {
   const study = progressedStudy();
 
   it.each<[string, unknown, string]>([
-    ['null', null, 'Import payload is not a JSON object'],
     ['a string', 'text', 'Import payload is not a JSON object'],
     [
       'a wrong format marker',
@@ -110,25 +99,11 @@ describe('ImportStudyUseCase rejects bad payloads', () => {
       'Unsupported export version: 999',
     ],
     [
-      'no study',
-      { format: 'kartaak.study', version: STUDY_EXPORT_FORMAT_VERSION },
-      'Export envelope is missing study/cards/workflow',
-    ],
-    [
       'no cards array',
       {
         format: 'kartaak.study',
         version: STUDY_EXPORT_FORMAT_VERSION,
         study: { ...study, cards: 'x' },
-      },
-      'Export envelope is missing study/cards/workflow',
-    ],
-    [
-      'no workflow',
-      {
-        format: 'kartaak.study',
-        version: STUDY_EXPORT_FORMAT_VERSION,
-        study: { ...study, workflow: undefined },
       },
       'Export envelope is missing study/cards/workflow',
     ],

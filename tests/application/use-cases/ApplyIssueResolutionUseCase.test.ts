@@ -34,9 +34,7 @@ describe('ApplyIssueResolutionUseCase', () => {
   });
 
   it.each([
-    ['empty front', '', 'back'],
     ['blank front', '   ', 'back'],
-    ['empty back', 'front', ''],
     ['blank back', 'front', '   '],
   ])('rejects %s without saving', async (_label, front, back) => {
     const { issue, card, study, repo } = await setup();

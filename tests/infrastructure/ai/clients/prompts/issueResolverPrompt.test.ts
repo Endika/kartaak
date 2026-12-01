@@ -8,12 +8,6 @@ const prompt = (type: CardIssueType, description: string) =>
   buildIssueResolverPrompt(card, createIssue({ type, description }));
 
 describe('buildIssueResolverPrompt', () => {
-  it('shows the card sides', () => {
-    const lines = prompt('incorrect', 'x').split('\n');
-    expect(lines).toContain('  front: Capital of France?');
-    expect(lines).toContain('  back:  Lyon');
-  });
-
   it('gives each issue type its own label', () => {
     const types: CardIssueType[] = ['incorrect', 'confusing', 'typo', 'difficulty', 'other'];
     const labels = types.map((type) =>

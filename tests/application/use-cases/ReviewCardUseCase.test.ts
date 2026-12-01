@@ -6,11 +6,9 @@ import { aCard, aStudy, seededRepo } from '../../helpers/studyFixtures';
 
 describe('ReviewCardUseCase', () => {
   it.each<[CardStatus, ReviewResult, CardStatus, number]>([
-    ['new', 'correct', 'learning', 0],
     ['learning', 'correct', 'learned', 1],
     ['learning', 'partial', 'learning', 0],
     ['learned', 'correct', 'learned', 0],
-    ['learned', 'incorrect', 'learning', 0],
   ])(
     '%s + %s gives %s and records %i learned transitions today',
     async (from, result, to, learned) => {

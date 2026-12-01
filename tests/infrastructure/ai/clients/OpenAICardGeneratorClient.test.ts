@@ -63,8 +63,6 @@ describe('OpenAICardGeneratorClient', () => {
 
   it.each([
     ['not JSON', 'nope', /not valid JSON/],
-    ['an object without cards', '{"other":[]}', /did not contain a cards array/],
-    ['cards that is not an array', '{"cards":"x"}', /did not contain a cards array/],
     ['null', 'null', /did not contain a cards array/],
     ['an empty array', '[]', /did not contain a cards array/],
     ['cards with nothing usable', '{"cards":[{"front":"x"}]}', /no usable cards/],

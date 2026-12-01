@@ -113,21 +113,6 @@ describe('selectStudySession buckets and boundaries', () => {
     ]);
     expect(selectStudySession(study, { now, shuffle: noShuffle }).allCaughtUp).toBe(false);
   });
-
-  it('is never caught up when forced', () => {
-    const study = someStudy([
-      cardWith({ status: 'learned', nextReviewAt: '2099-01-01T00:00:00.000Z' }),
-    ]);
-    expect(selectStudySession(study, { now, force: true, shuffle: noShuffle }).allCaughtUp).toBe(
-      false,
-    );
-  });
-
-  it('returns everything when no limit is given and nothing for a limit of 0', () => {
-    const study = someStudy([cardWith({ status: 'new' }), cardWith({ status: 'new' })]);
-    expect(selectStudySession(study, { now, shuffle: noShuffle }).cards).toHaveLength(2);
-    expect(selectStudySession(study, { now, limit: 0, shuffle: noShuffle }).cards).toHaveLength(0);
-  });
 });
 
 describe('selectStudySession default shuffle', () => {

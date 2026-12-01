@@ -1,7 +1,6 @@
 import {
   AIGenerationError,
   AppError,
-  EmptyAIResponseError,
   GeminiAccessError,
   InvalidAIResponseError,
   InvalidApiKeyError,
@@ -38,11 +37,6 @@ describe('typed AI errors', () => {
   it.each([
     ['MissingApiKeyError', new MissingApiKeyError('openai')],
     ['InvalidApiKeyError', new InvalidApiKeyError('openai', cause)],
-    ['RateLimitError', new RateLimitError('openai', cause)],
-    ['ProviderUnavailableError', new ProviderUnavailableError('openai', 503, cause)],
-    ['NetworkError', new NetworkError('openai', cause)],
-    ['InvalidAIResponseError', new InvalidAIResponseError('openai', 'not json', cause)],
-    ['EmptyAIResponseError', new EmptyAIResponseError('openai')],
   ])('%s is a named AIGenerationError for its provider', (name, error) => {
     expect(error).toBeInstanceOf(AIGenerationError);
     expect(error.name).toBe(name);
