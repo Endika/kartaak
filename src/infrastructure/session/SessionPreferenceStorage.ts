@@ -18,7 +18,7 @@ export class LocalStorageSessionPreference implements ISessionPreferenceStorage 
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw === 'all') return 'all';
     const parsed = Number(raw);
-    if (Number.isFinite(parsed) && isSessionSize(parsed)) return parsed;
+    if (isSessionSize(parsed)) return parsed;
     return DEFAULT_SIZE;
   }
 

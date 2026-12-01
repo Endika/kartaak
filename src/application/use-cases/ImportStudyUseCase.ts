@@ -62,7 +62,7 @@ function parseEnvelope(payload: unknown): StudyExportEnvelope {
     throw new ValidationError(`Unsupported export version: ${String(obj.version)}`);
   }
   const study = obj.study as Study | undefined;
-  if (!study || typeof study !== 'object' || !Array.isArray(study.cards) || !study.workflow) {
+  if (!study || !Array.isArray(study.cards) || !study.workflow) {
     throw new ValidationError('Export envelope is missing study/cards/workflow');
   }
   return obj as unknown as StudyExportEnvelope;
