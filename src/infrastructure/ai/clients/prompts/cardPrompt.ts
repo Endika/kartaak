@@ -1,6 +1,7 @@
 import type { ExistingCardHint } from '@domain/ai-generation/services/ICardGeneratorService';
 import type { StudyWorkflow } from '@domain/study/value-objects/StudyWorkflow';
 
+// Stryker disable StringLiteral: prompt text
 const MAX_EXISTING_HINTS = 100;
 
 export function buildCardPrompt(
@@ -65,3 +66,4 @@ export function buildCardPrompt(
 
   return lines.join('\n');
 }
+// Stryker restore StringLiteral

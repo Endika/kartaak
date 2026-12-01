@@ -38,9 +38,7 @@ export function aiErrorMessage(err: unknown, i18n: I18n, fallbackKey: string): s
   }
   if (err instanceof AIGenerationError) {
     if (/duplicates/i.test(err.message)) return i18n.t('error.ai.allDuplicates');
-    if (/no cards/i.test(err.message) || /returned no cards/i.test(err.message)) {
-      return i18n.t('error.ai.noCards');
-    }
+    if (/no cards/i.test(err.message)) return i18n.t('error.ai.noCards');
   }
   return err instanceof Error ? err.message : i18n.t(fallbackKey);
 }

@@ -1,6 +1,7 @@
 import type { Card } from '@domain/study/entities/Card';
 import type { CardIssue } from '@domain/study/entities/CardIssue';
 
+// Stryker disable StringLiteral: prompt text
 export function buildIssueResolverPrompt(card: Card, issue: CardIssue): string {
   const typeLabel: Record<CardIssue['type'], string> = {
     incorrect: 'The answer (back) is wrong',
@@ -30,3 +31,4 @@ export function buildIssueResolverPrompt(card: Card, issue: CardIssue): string {
     '{ "front": string, "back": string, "rationale": string }',
   ].join('\n');
 }
+// Stryker restore StringLiteral
