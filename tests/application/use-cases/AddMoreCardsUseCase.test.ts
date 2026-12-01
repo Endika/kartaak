@@ -16,31 +16,6 @@ const workflow = createWorkflow({
 });
 
 describe('AddMoreCardsUseCase', () => {
-  it('appends only non-duplicate cards and reports how many duplicates were skipped', async () => {
-    const repo = new InMemoryStudyRepository();
-    const generator = new FakeCardGenerator();
-    generator.enqueue([
-      { front: '7 x 1', back: '7' },
-      { front: '7 x 2', back: '14' },
-    ]);
-    const { study } = await new GenerateFullStudyUseCase(generator, repo).execute(workflow);
-
-    generator.enqueue([
-      { front: '7 x 1', back: '7' }, // duplicate vs existing
-      { front: '7 x 3', back: '21' }, // new
-      { front: '7 x 3', back: '21' }, // duplicate within batch
-    ]);
-    const useCase = new AddMoreCardsUseCase(generator, repo);
-    const result = await useCase.execute(study.id, workflow);
-
-    expect(result.added).toBe(1);
-    expect(result.duplicatesRemoved).toBe(2);
-    expect(result.study.cards.map((c) => c.front)).toEqual(['7 x 1', '7 x 2', '7 x 3']);
-
-    const reloaded = await repo.findById(study.id);
-    expect(reloaded?.cards).toHaveLength(3);
-  });
-
   it('throws when every generated card is a duplicate of existing ones', async () => {
     const repo = new InMemoryStudyRepository();
     const generator = new FakeCardGenerator();

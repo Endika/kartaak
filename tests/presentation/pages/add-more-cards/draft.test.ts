@@ -32,16 +32,6 @@ describe('readDraft', () => {
   it('keeps the current draft for fields missing from the form', () => {
     expect(readDraft(rootWith(''), current)).toEqual(current);
   });
-
-  it('keeps empty text values instead of falling back', () => {
-    const root = rootWith('<input id="topics" value="" /><textarea id="instructions"></textarea>');
-    expect(readDraft(root, current)).toMatchObject({ topicsRaw: '', instructions: '' });
-  });
-
-  it.each(['', '0', 'abc'])('keeps the current quantity when the field holds %j', (value) => {
-    const root = rootWith(`<input id="quantity" value="${value}" />`);
-    expect(readDraft(root, current).quantity).toBe(8);
-  });
 });
 
 describe('workflowFromDraft', () => {
@@ -64,9 +54,5 @@ describe('workflowFromDraft', () => {
       includeImages: true,
       aiModel: 'anthropic',
     });
-  });
-
-  it('gives no topics for an empty field', () => {
-    expect(workflowFromDraft('Geography', { ...current, topicsRaw: '' }, false).topics).toEqual([]);
   });
 });

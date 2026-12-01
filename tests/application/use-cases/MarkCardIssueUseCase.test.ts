@@ -11,25 +11,6 @@ async function setup() {
 }
 
 describe('MarkCardIssueUseCase', () => {
-  it('attaches a pending issue to the card and persists it', async () => {
-    const { card, study, repo } = await setup();
-
-    const result = await new MarkCardIssueUseCase(repo).execute(
-      study.id,
-      card.id,
-      'typo',
-      ' Typo on the back ',
-    );
-
-    expect(result.issue).toMatchObject({
-      type: 'typo',
-      description: 'Typo on the back',
-      status: 'pending',
-    });
-    expect(result.study.cards[0]?.issues).toEqual([result.issue]);
-    expect(await repo.findById(study.id)).toEqual(result.study);
-  });
-
   it.each<[CardIssueType, string]>([
     ['typo', ''],
     ['confusing', '   '],

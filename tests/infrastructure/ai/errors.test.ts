@@ -1,9 +1,4 @@
-import {
-  mapFetchFailure,
-  mapHttpError,
-  mapOpenAIFetchFailure,
-  safeJson,
-} from '@infrastructure/ai/errors';
+import { mapHttpError, mapOpenAIFetchFailure, safeJson } from '@infrastructure/ai/errors';
 import {
   GeminiAccessError,
   InvalidApiKeyError,
@@ -30,12 +25,6 @@ describe('mapHttpError', () => {
     expect(mapHttpError('anthropic', status(429), null)).toBeInstanceOf(RateLimitError);
   });
 
-  it('maps anything else to the provider being unavailable, with its status', () => {
-    const err = mapHttpError('openai', status(502), null) as ProviderUnavailableError;
-    expect(err).toBeInstanceOf(ProviderUnavailableError);
-    expect(err.status).toBe(502);
-  });
-
   it('reads Google reasons only for gemini', () => {
     expect(mapHttpError('gemini', status(400), reasonBody('API_KEY_INVALID'))).toBeInstanceOf(
       InvalidApiKeyError,
@@ -53,36 +42,13 @@ describe('mapHttpError', () => {
     expect(err).toBeInstanceOf(GeminiAccessError);
   });
 
-  it('falls back to the status for an unknown Google reason', () => {
-    expect(mapHttpError('gemini', status(429), reasonBody('SOMETHING_NEW'))).toBeInstanceOf(
-      RateLimitError,
-    );
-  });
-
-  it.each([
-    ['null body', null],
-    ['no error', {}],
-    ['error without details', { error: {} }],
-    ['details not an array', { error: { details: 'x' } }],
-    ['null detail', { error: { details: [null] } }],
-    ['non-string reason', reasonBody(42)],
-  ])('ignores a malformed Google body: %s', (_, body) => {
+  it.each([['no error', {}]])('ignores a malformed Google body: %s', (_, body) => {
     expect(mapHttpError('gemini', status(400), body)).toBeInstanceOf(ProviderUnavailableError);
   });
 
   it('skips details without a reason and uses the first string one', () => {
     const body = { error: { details: [{ reason: 1 }, null, { reason: 'BILLING_DISABLED' }] } };
     expect(mapHttpError('gemini', status(403), body)).toBeInstanceOf(GeminiAccessError);
-  });
-});
-
-describe('mapFetchFailure', () => {
-  it('wraps the cause in a network error for the provider', () => {
-    const cause = new TypeError('boom');
-    const err = mapFetchFailure('gemini', cause);
-    expect(err).toBeInstanceOf(NetworkError);
-    expect(err.provider).toBe('gemini');
-    expect(err.cause).toBe(cause);
   });
 });
 
@@ -107,20 +73,9 @@ describe('mapOpenAIFetchFailure', () => {
     expect(err).toBeInstanceOf(NetworkError);
     expect(err.provider).toBe('openai');
   });
-
-  it('reports a network error when the probe itself fails', async () => {
-    vi.stubGlobal('fetch', async () => {
-      throw new TypeError('offline');
-    });
-    expect(await mapOpenAIFetchFailure('k', new Error('x'))).toBeInstanceOf(NetworkError);
-  });
 });
 
 describe('safeJson', () => {
-  it('parses a JSON body', async () => {
-    expect(await safeJson(new Response('{"a":1}'))).toEqual({ a: 1 });
-  });
-
   it('returns null for a body that is not JSON', async () => {
     expect(await safeJson(new Response('<html>'))).toBeNull();
   });

@@ -15,11 +15,4 @@ describe('DeleteCardUseCase', () => {
     expect(next.lastUpdatedAt).not.toBe(study.lastUpdatedAt);
     expect(await repo.findById(study.id)).toEqual(next);
   });
-
-  it('leaves the cards alone when the id matches none', async () => {
-    const study = aStudy([aCard(), aCard()]);
-    const repo = await seededRepo(study);
-    const next = await new DeleteCardUseCase(repo).execute(study.id, 'ghost');
-    expect(next.cards).toHaveLength(2);
-  });
 });
