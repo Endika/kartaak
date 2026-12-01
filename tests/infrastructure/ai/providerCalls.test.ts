@@ -112,6 +112,26 @@ describe.each(Object.entries(providers))('%s call', (provider, { ok, empty, call
   });
 });
 
+describe.each([
+  [
+    'gemini',
+    [
+      {},
+      { candidates: [] },
+      { candidates: [{}] },
+      { candidates: [{ content: {} }] },
+      { candidates: [{ content: { parts: [] } }] },
+    ],
+  ],
+  ['openai', [{}, { choices: [] }, { choices: [{}] }, { choices: [{ message: {} }] }]],
+  ['anthropic', [{}, { content: [] }]],
+] as const)('%s partial replies', (provider, bodies) => {
+  it.each(bodies)('count as empty: %j', async (body) => {
+    stubFetch(200, body);
+    await expect(providers[provider].call()).rejects.toBeInstanceOf(EmptyAIResponseError);
+  });
+});
+
 describe('provider request shapes', () => {
   it('gemini puts the key in the query, encoded, and no auth header', async () => {
     stubFetch(200, providers.gemini.ok);

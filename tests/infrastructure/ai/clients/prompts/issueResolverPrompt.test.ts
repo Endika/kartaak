@@ -26,9 +26,14 @@ describe('buildIssueResolverPrompt', () => {
   });
 
   it('includes the trimmed description, or (none) when blank', () => {
-    expect(prompt('typo', '  wrong accent  ').split('\n')).toContain(
+    const raw = (description: string) =>
+      buildIssueResolverPrompt(card, {
+        ...createIssue({ type: 'typo', description: 'x' }),
+        description,
+      });
+    expect(raw('  wrong accent  ').split('\n')).toContain(
       'Reported issue description: wrong accent',
     );
-    expect(prompt('typo', '   ').split('\n')).toContain('Reported issue description: (none)');
+    expect(raw('   ').split('\n')).toContain('Reported issue description: (none)');
   });
 });

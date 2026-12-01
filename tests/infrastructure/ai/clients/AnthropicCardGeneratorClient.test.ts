@@ -5,7 +5,7 @@ import { InvalidAIResponseError, MissingApiKeyError } from '@shared/errors/AppEr
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const keys = (key: string | null): IApiKeyStorage => ({
-  get: () => key,
+  get: (model) => (model === 'anthropic' ? key : null),
   set: () => {},
   clear: () => {},
 });
@@ -55,8 +55,17 @@ describe('AnthropicCardGeneratorClient', () => {
 
   it('rejects a reply that is not a card array', async () => {
     stubReply('{"cards":[]}');
-    await expect(
-      new AnthropicCardGeneratorClient(keys('k')).generate(workflow, 4),
-    ).rejects.toBeInstanceOf(InvalidAIResponseError);
+    const err = await new AnthropicCardGeneratorClient(keys('k'))
+      .generate(workflow, 4)
+      .catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(InvalidAIResponseError);
+    expect((err as InvalidAIResponseError).provider).toBe('anthropic');
+  });
+
+  it('sends no already-existing section when none are given', async () => {
+    stubReply('[{"front":"a","back":"b"}]');
+    await new AnthropicCardGeneratorClient(keys('k')).generate(workflow, 4);
+    expect(JSON.stringify(body)).not.toContain('AVOID');
+    expect(JSON.stringify(body)).not.toContain('Stryker');
   });
 });

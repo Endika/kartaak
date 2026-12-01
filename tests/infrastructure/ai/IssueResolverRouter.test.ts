@@ -98,6 +98,7 @@ describe('IssueResolverRouter', () => {
   it.each([
     ['missing', '{"front":"F","back":"B"}'],
     ['blank', '{"front":"F","back":"B","rationale":"  "}'],
+    ['whitespace-only', '{"front":"F","back":"B","rationale":" \\n\\t "}'],
     ['not a string', '{"front":"F","back":"B","rationale":3}'],
   ])('omits a %s rationale', async (_, text) => {
     const result = await resolve('openai', text);
@@ -120,6 +121,9 @@ describe('IssueResolverRouter', () => {
     ['a missing front', '{"back":"B"}', /missing front or back/],
     ['blank sides', '{"front":" ","back":" "}', /missing front or back/],
     ['reversed braces', '} {', /not valid JSON/],
+    ['a quoted string with only a closing brace', '"x}"', /not a JSON object/],
+    ['a quoted string with only an opening brace', '"{abc"', /not a JSON object/],
+    ['a quoted string with braces reversed', '"} {"', /not a JSON object/],
     ['an unclosed brace', '{', /not valid JSON/],
   ])('rejects %s', async (_, text, message) => {
     const err = (await resolve('gemini', text).catch((e: unknown) => e)) as InvalidAIResponseError;

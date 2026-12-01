@@ -5,7 +5,7 @@ import { InvalidAIResponseError, MissingApiKeyError } from '@shared/errors/AppEr
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const keys = (key: string | null): IApiKeyStorage => ({
-  get: () => key,
+  get: (model) => (model === 'openai' ? key : null),
   set: () => {},
   clear: () => {},
 });
@@ -72,5 +72,13 @@ describe('OpenAICardGeneratorClient', () => {
     const err = (await generate(content).catch((e: unknown) => e)) as InvalidAIResponseError;
     expect(err).toBeInstanceOf(InvalidAIResponseError);
     expect(err.message).toMatch(message);
+    expect(err.provider).toBe('openai');
+  });
+
+  it('sends no already-existing section when none are given', async () => {
+    stubReply('{"cards":[{"front":"a","back":"b"}]}');
+    await new OpenAICardGeneratorClient(keys('k')).generate(workflow, 4);
+    expect(JSON.stringify(body)).not.toContain('AVOID');
+    expect(JSON.stringify(body)).not.toContain('Stryker');
   });
 });
