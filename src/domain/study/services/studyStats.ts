@@ -22,6 +22,7 @@ export function computeStats(study: Study, days = 30): StudyStatsSnapshot {
   const newCount = study.cards.filter((c) => c.status === 'new').length;
   const learnedPct = total === 0 ? 0 : Math.round((learned / total) * 100);
 
+  // Stryker disable next-line ArrayDeclaration: a placeholder entry has no numeric fields, so every aggregate ignores it
   const history = study.dailyHistory ?? [];
   const byDate = new Map<DateKey, DailyActivity>(history.map((d) => [d.date, d]));
 

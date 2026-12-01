@@ -2,8 +2,8 @@ import type { Card } from '@domain/study/entities/Card';
 import type { Study } from '@domain/study/entities/Study';
 import type { IStudyRepository } from '@domain/study/repositories/IStudyRepository';
 import { cardFingerprint } from '@domain/study/services/cardDeduplication';
-import { AppError } from '@shared/errors/AppError';
 import { nowIso } from '@shared/utils/clock';
+import { requireStudy } from './requireEntities';
 
 export interface DedupeStudyCardsResult {
   study: Study;
@@ -21,11 +21,11 @@ export class DedupeStudyCardsUseCase {
   constructor(private readonly studies: IStudyRepository) {}
 
   async preview(studyId: string): Promise<DedupePreview> {
-    const study = await this.loadStudy(studyId);
+    const study = await requireStudy(this.studies, studyId);
     const groups = groupByFingerprint(study.cards);
     let duplicatesToRemove = 0;
     for (const group of groups.values()) {
-      if (group.length > 1) duplicatesToRemove += group.length - 1;
+      duplicatesToRemove += group.length - 1;
     }
     return {
       totalCards: study.cards.length,
@@ -35,7 +35,7 @@ export class DedupeStudyCardsUseCase {
   }
 
   async execute(studyId: string): Promise<DedupeStudyCardsResult> {
-    const study = await this.loadStudy(studyId);
+    const study = await requireStudy(this.studies, studyId);
     const groups = groupByFingerprint(study.cards);
     const kept: Card[] = [];
     let removed = 0;
@@ -55,12 +55,6 @@ export class DedupeStudyCardsUseCase {
     const next: Study = { ...study, cards: kept, lastUpdatedAt: nowIso() };
     await this.studies.save(next);
     return { study: next, removed, groupsCollapsed };
-  }
-
-  private async loadStudy(studyId: string): Promise<Study> {
-    const study = await this.studies.findById(studyId);
-    if (!study) throw new AppError(`Study ${studyId} not found`);
-    return study;
   }
 }
 

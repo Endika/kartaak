@@ -1,6 +1,6 @@
 import type { Study } from '@domain/study/entities/Study';
 import type { IStudyRepository } from '@domain/study/repositories/IStudyRepository';
-import { AppError } from '@shared/errors/AppError';
+import { requireStudy } from './requireEntities';
 
 export const STUDY_EXPORT_FORMAT_VERSION = 1;
 
@@ -15,8 +15,7 @@ export class ExportStudyUseCase {
   constructor(private readonly studies: IStudyRepository) {}
 
   async execute(studyId: string): Promise<StudyExportEnvelope> {
-    const study = await this.studies.findById(studyId);
-    if (!study) throw new AppError(`Study ${studyId} not found`);
+    const study = await requireStudy(this.studies, studyId);
     return {
       format: 'kartaak.study',
       version: STUDY_EXPORT_FORMAT_VERSION,

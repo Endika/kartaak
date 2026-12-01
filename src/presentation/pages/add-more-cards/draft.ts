@@ -31,10 +31,7 @@ export function workflowFromDraft(
 ): StudyWorkflow {
   return createWorkflow({
     theme,
-    topics: draft.topicsRaw
-      .split(',')
-      .map((t) => t.trim())
-      .filter(Boolean),
+    topics: draft.topicsRaw.split(','),
     instructions: draft.instructions,
     quantity: draft.quantity,
     includeImages,

@@ -15,6 +15,7 @@ export class IndexedDBStudyRepository implements IStudyRepository {
         const request = indexedDB.open(DB_NAME, DB_VERSION);
         request.onupgradeneeded = () => {
           const db = request.result;
+          // Stryker disable next-line ConditionalExpression: upgrade only runs at version 0, where the store never exists; the guard is for future versions
           if (!db.objectStoreNames.contains(STORE)) {
             db.createObjectStore(STORE, { keyPath: 'id' });
           }

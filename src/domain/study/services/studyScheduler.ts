@@ -33,7 +33,7 @@ export function selectStudySession(study: Study, opts: SchedulerOptions): Schedu
     : [...shuffle(learning), ...shuffle(newCards), ...shuffle(learnedDue)];
 
   const allCaughtUp = !opts.force && ordered.length === 0 && learnedLater.length > 0;
-  const limited = opts.limit !== undefined ? ordered.slice(0, opts.limit) : ordered;
+  const limited = ordered.slice(0, opts.limit);
 
   return { cards: limited, allCaughtUp };
 }
@@ -45,7 +45,7 @@ function isDue(card: Card, now: ISODate): boolean {
 
 function defaultShuffle(cards: Card[]): Card[] {
   const out = [...cards];
-  for (let i = out.length - 1; i > 0; i--) {
+  for (let i = out.length - 1; i >= 1; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     const tmp = out[i] as Card;
     out[i] = out[j] as Card;

@@ -79,7 +79,6 @@ function nextStatus(current: CardStatus, result: ReviewResult): CardStatus {
   if (result === 'incorrect') return 'learning';
   if (result === 'partial') return 'learning';
   if (current === 'new') return 'learning';
-  if (current === 'learning') return 'learned';
   return 'learned';
 }
 

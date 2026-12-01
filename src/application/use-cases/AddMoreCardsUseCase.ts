@@ -4,7 +4,8 @@ import { appendCards, type Study, updateWorkflow } from '@domain/study/entities/
 import type { IStudyRepository } from '@domain/study/repositories/IStudyRepository';
 import { dedupeCards } from '@domain/study/services/cardDeduplication';
 import type { StudyWorkflow } from '@domain/study/value-objects/StudyWorkflow';
-import { AIGenerationError, AppError } from '@shared/errors/AppError';
+import { AIGenerationError } from '@shared/errors/AppError';
+import { requireStudy } from './requireEntities';
 
 export interface AddMoreCardsResult {
   study: Study;
@@ -19,8 +20,7 @@ export class AddMoreCardsUseCase {
   ) {}
 
   async execute(studyId: string, workflow: StudyWorkflow): Promise<AddMoreCardsResult> {
-    const study = await this.studies.findById(studyId);
-    if (!study) throw new AppError(`Study ${studyId} not found`);
+    const study = await requireStudy(this.studies, studyId);
 
     const existingHints = study.cards.map((c) => ({ front: c.front, back: c.back }));
     const raw = await this.generator.generate(workflow, workflow.quantity, existingHints);
