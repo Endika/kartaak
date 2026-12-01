@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.36](https://github.com/Endika/kartaak/compare/v0.0.35...v0.0.36) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump glob override to 14 and cross-spawn to 7.1 ([5418a1b](https://github.com/Endika/kartaak/commit/5418a1b900f6d650670e9ce85ca97f737f42addf))
+
 ## [0.0.35](https://github.com/Endika/kartaak/compare/v0.0.34...v0.0.35) (2026-11-23)
 
 
