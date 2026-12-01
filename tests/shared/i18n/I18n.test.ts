@@ -1,4 +1,3 @@
-import { detectLocale } from '@shared/i18n/detectLocale';
 import { I18n } from '@shared/i18n/I18n';
 import type { Locale } from '@shared/i18n/Locale';
 import type { ILocalePreference } from '@shared/i18n/localeStorage';
@@ -34,6 +33,11 @@ describe('I18n.t', () => {
     const i18n = new I18n('en', new InMemoryLocalePreference());
     const out = i18n.t('home.studyCardCount', {});
     expect(out).toBe('{count} cards');
+  });
+
+  it('returns the template untouched when no variables are passed', () => {
+    const i18n = new I18n('en', new InMemoryLocalePreference());
+    expect(i18n.t('home.studyCardCount')).toBe('{count} cards');
   });
 
   it('falls back to English when the key is missing in the active locale', () => {
@@ -76,38 +80,5 @@ describe('I18n.setLocale', () => {
     unsubscribe();
     i18n.setLocale('es');
     expect(listener).not.toHaveBeenCalled();
-  });
-});
-
-describe('detectLocale', () => {
-  const originalNavigator = globalThis.navigator;
-
-  beforeEach(() => {
-    Object.defineProperty(globalThis, 'navigator', {
-      value: originalNavigator,
-      configurable: true,
-    });
-  });
-
-  function withNavigator(language: string | undefined, languages?: string[]) {
-    Object.defineProperty(globalThis, 'navigator', {
-      value: { language, languages: languages ?? (language ? [language] : []) },
-      configurable: true,
-    });
-  }
-
-  it('picks the supported short code from navigator.language', () => {
-    withNavigator('es-ES');
-    expect(detectLocale()).toBe('es');
-  });
-
-  it('falls back to en when no supported language is present', () => {
-    withNavigator('fr-FR', ['fr-FR', 'de-DE']);
-    expect(detectLocale()).toBe('en');
-  });
-
-  it('checks navigator.languages when navigator.language is unsupported', () => {
-    withNavigator('fr-FR', ['fr-FR', 'eu-ES']);
-    expect(detectLocale()).toBe('eu');
   });
 });

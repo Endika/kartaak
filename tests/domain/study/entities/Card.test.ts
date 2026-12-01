@@ -2,13 +2,15 @@ import {
   applyReview,
   attachIssue,
   type Card,
+  type CardStatus,
   createCard,
   editCardContent,
   pendingIssueCount,
+  type ReviewResult,
   updateIssueInCard,
 } from '@domain/study/entities/Card';
-import { createIssue } from '@domain/study/entities/CardIssue';
-import { describe, expect, it } from 'vitest';
+import { createIssue, dismissIssue, resolveIssue } from '@domain/study/entities/CardIssue';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 function newCard(): Card {
   return createCard({ front: '  Capital of France  ', back: '  Paris  ' });
@@ -89,5 +91,69 @@ describe('Card issues', () => {
     expect(updated.issues?.find((i) => i.id === issueA.id)?.status).toBe('resolved');
     expect(updated.issues?.find((i) => i.id === issueB.id)?.status).toBe('pending');
     expect(pendingIssueCount(updated)).toBe(1);
+  });
+});
+
+describe('Card.createCard optional image', () => {
+  it('keeps the image url only when one is given', () => {
+    expect(createCard({ front: 'f', back: 'b', imageUrl: 'https://x/y.png' }).imageUrl).toBe(
+      'https://x/y.png',
+    );
+    expect('imageUrl' in createCard({ front: 'f', back: 'b' })).toBe(false);
+    expect('imageUrl' in createCard({ front: 'f', back: 'b', imageUrl: '' })).toBe(false);
+  });
+});
+
+describe('Card.applyReview transitions and schedule', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-03-10T12:00:00.000Z'));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it.each<[CardStatus, ReviewResult, CardStatus, string]>([
+    ['new', 'correct', 'learning', '2026-03-13T12:00:00.000Z'],
+    ['new', 'partial', 'learning', '2026-03-13T12:00:00.000Z'],
+    ['new', 'incorrect', 'learning', '2026-03-13T12:00:00.000Z'],
+    ['learning', 'correct', 'learned', '2026-03-17T12:00:00.000Z'],
+    ['learning', 'partial', 'learning', '2026-03-13T12:00:00.000Z'],
+    ['learning', 'incorrect', 'learning', '2026-03-13T12:00:00.000Z'],
+    ['learned', 'correct', 'learned', '2026-03-17T12:00:00.000Z'],
+    ['learned', 'partial', 'learning', '2026-03-13T12:00:00.000Z'],
+    ['learned', 'incorrect', 'learning', '2026-03-13T12:00:00.000Z'],
+  ])('%s + %s becomes %s and is due at %s', (from, result, to, due) => {
+    const reviewed = applyReview({ ...newCard(), status: from }, result);
+    expect(reviewed.status).toBe(to);
+    expect(reviewed.lastReviewedAt).toBe('2026-03-10T12:00:00.000Z');
+    expect(reviewed.nextReviewAt).toBe(due);
+  });
+});
+
+describe('Card issues edge cases', () => {
+  it('attachIssue appends after the existing issues', () => {
+    const a = createIssue({ type: 'typo', description: 'a' });
+    const b = createIssue({ type: 'typo', description: 'b' });
+    expect(attachIssue(attachIssue(newCard(), a), b).issues).toEqual([a, b]);
+  });
+
+  it('cards without an issues list are treated as having none', () => {
+    const card = newCard();
+    delete card.issues;
+    expect(pendingIssueCount(card)).toBe(0);
+    expect(updateIssueInCard(card, createIssue({ type: 'typo', description: 'a' })).issues).toEqual(
+      [],
+    );
+    const issue = createIssue({ type: 'typo', description: 'a' });
+    expect(attachIssue(card, issue).issues).toEqual([issue]);
+  });
+
+  it('does not count resolved or dismissed issues as pending', () => {
+    const pending = createIssue({ type: 'typo', description: 'a' });
+    const resolved = resolveIssue(createIssue({ type: 'typo', description: 'b' }));
+    const dismissed = dismissIssue(createIssue({ type: 'typo', description: 'c' }));
+    const card = [pending, resolved, dismissed].reduce(attachIssue, newCard());
+    expect(pendingIssueCount(card)).toBe(1);
   });
 });

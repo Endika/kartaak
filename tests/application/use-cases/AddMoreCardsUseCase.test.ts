@@ -52,7 +52,9 @@ describe('AddMoreCardsUseCase', () => {
       { front: '7 x 1', back: '7' },
     ]);
     const useCase = new AddMoreCardsUseCase(generator, repo);
-    await expect(useCase.execute(study.id, workflow)).rejects.toBeInstanceOf(AIGenerationError);
+    const run = useCase.execute(study.id, workflow);
+    await expect(run).rejects.toBeInstanceOf(AIGenerationError);
+    await expect(run).rejects.toThrow(/duplicates/i);
   });
 
   it('throws when the generator returns an empty batch', async () => {
@@ -63,7 +65,9 @@ describe('AddMoreCardsUseCase', () => {
 
     generator.enqueue([]);
     const useCase = new AddMoreCardsUseCase(generator, repo);
-    await expect(useCase.execute(study.id, workflow)).rejects.toBeInstanceOf(AIGenerationError);
+    const run = useCase.execute(study.id, workflow);
+    await expect(run).rejects.toBeInstanceOf(AIGenerationError);
+    await expect(run).rejects.toThrow(/no cards/i);
   });
 
   it('hands the existing cards to the generator so the AI can avoid them', async () => {
