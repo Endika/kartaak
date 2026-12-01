@@ -20,6 +20,7 @@ export function parseCardsFromArrayText(provider: AIProvider, raw: string): Gene
 export function collectCards(provider: AIProvider, list: readonly unknown[]): GeneratedCard[] {
   const cards: GeneratedCard[] = [];
   for (const item of list) {
+    // Stryker disable next-line ConditionalExpression: primitives have no front/back, so the type check is redundant with the empty-side skip
     if (!item || typeof item !== 'object') continue;
     const obj = item as Record<string, unknown>;
     const front = String(obj.front ?? '').trim();
@@ -40,7 +41,8 @@ export function collectCards(provider: AIProvider, list: readonly unknown[]): Ge
 function extractJsonArray(text: string): string {
   const start = text.indexOf('[');
   const end = text.lastIndexOf(']');
-  if (start === -1 || end === -1 || end <= start) {
+  // Stryker disable next-line EqualityOperator: start and end are different characters, so end === start cannot happen
+  if (start === -1 || end <= start) {
     return text;
   }
   return text.slice(start, end + 1);

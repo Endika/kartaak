@@ -84,6 +84,22 @@ describe('parseCardsFromArrayText', () => {
     expect(() => parseCardsFromArrayText('gemini', '] then [')).toThrow(/not valid JSON/);
   });
 
+  it.each([
+    ['a closing bracket but no opening one', '"x]"'],
+    ['an opening bracket but no closing one', '"[abc"'],
+    ['a closing bracket before the opening one', '"] ["'],
+  ])('leaves text with %s untouched', (_, text) => {
+    const err = (() => {
+      try {
+        return parseCardsFromArrayText('anthropic', text);
+      } catch (e) {
+        return e as InvalidAIResponseError;
+      }
+    })() as InvalidAIResponseError;
+    expect(err.message).toMatch(/not a JSON array/);
+    expect(err.provider).toBe('anthropic');
+  });
+
   it('does not slice a lone bracket pair of length one', () => {
     expect(() => parseCardsFromArrayText('gemini', '[')).toThrow(/not valid JSON/);
   });

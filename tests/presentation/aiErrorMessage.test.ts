@@ -74,6 +74,8 @@ describe('aiErrorMessage per error kind', () => {
     [new AIGenerationError('no cards at all'), 'error.ai.noCards|{}'],
     [new AIGenerationError('something else'), 'something else'],
     [new Error('plain'), 'plain'],
+    [new Error('duplicates found'), 'duplicates found'],
+    [new Error('no cards'), 'no cards'],
     ['not an error', 'fallback.key|{}'],
   ])('maps %s', (err, expected) => {
     expect(message(err)).toBe(expected);

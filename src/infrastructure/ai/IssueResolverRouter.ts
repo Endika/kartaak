@@ -48,10 +48,7 @@ function parseResolution(model: AIModelId, raw: string): IssueResolution {
   if (!front || !back) {
     throw new InvalidAIResponseError(model, 'response is missing front or back');
   }
-  const rationale =
-    typeof obj.rationale === 'string' && obj.rationale.trim().length > 0
-      ? obj.rationale.trim()
-      : undefined;
+  const rationale = typeof obj.rationale === 'string' ? obj.rationale.trim() : undefined;
   return rationale
     ? { proposedFront: front, proposedBack: back, rationale }
     : { proposedFront: front, proposedBack: back };
@@ -60,6 +57,7 @@ function parseResolution(model: AIModelId, raw: string): IssueResolution {
 function extractJsonObject(text: string): string {
   const start = text.indexOf('{');
   const end = text.lastIndexOf('}');
-  if (start === -1 || end === -1 || end <= start) return text;
+  // Stryker disable next-line EqualityOperator: start and end are different characters, so end === start cannot happen
+  if (start === -1 || end <= start) return text;
   return text.slice(start, end + 1);
 }
