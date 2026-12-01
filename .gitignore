@@ -12,3 +12,7 @@ dist-ssr
 .idea
 .vscode/*
 !.vscode/extensions.json
+
+# Mutation testing scratch.
+.stryker-tmp/
+reports/
