@@ -1,11 +1,11 @@
+import { ExportStudyUseCase } from '@application/use-cases/ExportStudyUseCase';
+import { GenerateFullStudyUseCase } from '@application/use-cases/GenerateFullStudyUseCase';
+import { ImportStudyUseCase } from '@application/use-cases/ImportStudyUseCase';
+import { ReviewCardUseCase } from '@application/use-cases/ReviewCardUseCase';
 import { createWorkflow } from '@domain/study/value-objects/StudyWorkflow';
 import { InMemoryStudyRepository } from '@infrastructure/persistence/InMemoryStudyRepository';
 import { ValidationError } from '@shared/errors/AppError';
 import { describe, expect, it } from 'vitest';
-import { ExportStudyUseCase } from '../ExportStudyUseCase';
-import { GenerateFullStudyUseCase } from '../GenerateFullStudyUseCase';
-import { ImportStudyUseCase } from '../ImportStudyUseCase';
-import { ReviewCardUseCase } from '../ReviewCardUseCase';
 import { FakeCardGenerator } from './fakes';
 
 async function seedStudyWithProgress() {

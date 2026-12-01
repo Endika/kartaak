@@ -1,6 +1,6 @@
+import { createWorkflow } from '@domain/study/value-objects/StudyWorkflow';
 import { ValidationError } from '@shared/errors/AppError';
 import { describe, expect, it } from 'vitest';
-import { createWorkflow } from '../StudyWorkflow';
 
 const base = {
   theme: 'History',

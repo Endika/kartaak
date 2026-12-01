@@ -1,10 +1,10 @@
+import type { Card } from '@domain/study/entities/Card';
+import { createCard } from '@domain/study/entities/Card';
+import { createStudy } from '@domain/study/entities/Study';
+import { selectStudySession } from '@domain/study/services/studyScheduler';
+import { createWorkflow } from '@domain/study/value-objects/StudyWorkflow';
 import { addDaysIso, nowIso } from '@shared/utils/clock';
 import { describe, expect, it } from 'vitest';
-import type { Card } from '../../entities/Card';
-import { createCard } from '../../entities/Card';
-import { createStudy } from '../../entities/Study';
-import { createWorkflow } from '../../value-objects/StudyWorkflow';
-import { selectStudySession } from '../studyScheduler';
 
 const noShuffle = <T>(xs: T[]) => xs;
 

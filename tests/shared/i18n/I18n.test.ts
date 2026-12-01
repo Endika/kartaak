@@ -1,8 +1,8 @@
+import { detectLocale } from '@shared/i18n/detectLocale';
+import { I18n } from '@shared/i18n/I18n';
+import type { Locale } from '@shared/i18n/Locale';
+import type { ILocalePreference } from '@shared/i18n/localeStorage';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { detectLocale } from '../detectLocale';
-import { I18n } from '../I18n';
-import type { Locale } from '../Locale';
-import type { ILocalePreference } from '../localeStorage';
 
 class InMemoryLocalePreference implements ILocalePreference {
   constructor(public current: Locale | null = null) {}

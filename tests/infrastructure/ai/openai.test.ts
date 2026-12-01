@@ -1,10 +1,10 @@
 import { createCard } from '@domain/study/entities/Card';
 import { createIssue } from '@domain/study/entities/CardIssue';
 import { type AIModelId, createWorkflow } from '@domain/study/value-objects/StudyWorkflow';
+import { OpenAICardGeneratorClient } from '@infrastructure/ai/clients/OpenAICardGeneratorClient';
+import { IssueResolverRouter } from '@infrastructure/ai/IssueResolverRouter';
 import type { IApiKeyStorage } from '@infrastructure/storage/ApiKeyStorage';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { OpenAICardGeneratorClient } from '../clients/OpenAICardGeneratorClient';
-import { IssueResolverRouter } from '../IssueResolverRouter';
 
 class InMemoryApiKeys implements IApiKeyStorage {
   get(model: AIModelId): string | null {

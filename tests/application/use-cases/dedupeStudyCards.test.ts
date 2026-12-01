@@ -1,9 +1,9 @@
+import { DedupeStudyCardsUseCase } from '@application/use-cases/DedupeStudyCardsUseCase';
 import { applyReview, createCard } from '@domain/study/entities/Card';
 import { createStudy } from '@domain/study/entities/Study';
 import { createWorkflow } from '@domain/study/value-objects/StudyWorkflow';
 import { InMemoryStudyRepository } from '@infrastructure/persistence/InMemoryStudyRepository';
 import { describe, expect, it } from 'vitest';
-import { DedupeStudyCardsUseCase } from '../DedupeStudyCardsUseCase';
 
 function aStudyWith(cards: ReturnType<typeof createCard>[]) {
   const workflow = createWorkflow({

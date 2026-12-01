@@ -1,10 +1,10 @@
+import { EditCardUseCase } from '@application/use-cases/EditCardUseCase';
+import { GenerateFullStudyUseCase } from '@application/use-cases/GenerateFullStudyUseCase';
+import { RenameStudyUseCase } from '@application/use-cases/RenameStudyUseCase';
 import { createWorkflow } from '@domain/study/value-objects/StudyWorkflow';
 import { InMemoryStudyRepository } from '@infrastructure/persistence/InMemoryStudyRepository';
 import { ValidationError } from '@shared/errors/AppError';
 import { describe, expect, it } from 'vitest';
-import { EditCardUseCase } from '../EditCardUseCase';
-import { GenerateFullStudyUseCase } from '../GenerateFullStudyUseCase';
-import { RenameStudyUseCase } from '../RenameStudyUseCase';
 import { FakeCardGenerator } from './fakes';
 
 async function seed() {
