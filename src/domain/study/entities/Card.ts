@@ -50,6 +50,7 @@ export function updateIssueInCard(card: Card, updated: CardIssue): Card {
 }
 
 export function pendingIssueCount(card: Card): number {
+  // Stryker disable next-line ArrayDeclaration: a placeholder entry has no status, so it is never pending
   return (card.issues ?? []).filter((i) => i.status === 'pending').length;
 }
 
