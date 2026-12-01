@@ -71,11 +71,19 @@ describe('computeStats — streak', () => {
     expect(computeStats(study).streakDays).toBe(3);
   });
 
-  it('breaks on the first day with zero reviewed', () => {
+  it.each([
+    ['a missing day', null],
+    ['a recorded day with nothing reviewed', 0],
+  ])('breaks on %s', (_, reviewedTwoDaysAgo) => {
     let study = emptyStudy();
     study = recordDailyActivity(study, dayKeyAt(0), { reviewed: 1, learnedTransitions: 0 });
     study = recordDailyActivity(study, dayKeyAt(-1), { reviewed: 1, learnedTransitions: 0 });
-    // gap at -2
+    if (reviewedTwoDaysAgo !== null) {
+      study = recordDailyActivity(study, dayKeyAt(-2), {
+        reviewed: reviewedTwoDaysAgo,
+        learnedTransitions: 1,
+      });
+    }
     study = recordDailyActivity(study, dayKeyAt(-3), { reviewed: 1, learnedTransitions: 0 });
     expect(computeStats(study).streakDays).toBe(2);
   });

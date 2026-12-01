@@ -40,6 +40,7 @@ export class IndexedDBStudyRepository implements IStudyRepository {
   async findAll(): Promise<Study[]> {
     const db = await this.openDb();
     const result = await runTransaction(db, 'readonly', (store) => store.getAll());
+    // Stryker disable next-line ArrayDeclaration: getAll always yields an array; the fallback only satisfies the types
     return (result as Study[]) ?? [];
   }
 

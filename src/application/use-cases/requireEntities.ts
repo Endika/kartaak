@@ -17,6 +17,7 @@ export function requireCard(study: Study, cardId: string): Card {
 }
 
 export function requireIssue(card: Card, issueId: string): CardIssue {
+  // Stryker disable next-line ArrayDeclaration: a placeholder entry has no id, so it never matches
   const issue = (card.issues ?? []).find((i) => i.id === issueId);
   if (!issue) throw new AppError(`Issue ${issueId} not found`);
   return issue;
