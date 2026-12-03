@@ -31,4 +31,4 @@ export function sessionSizeToLimit(size: SessionSize): number | undefined {
   return size === 'all' ? undefined : size;
 }
 
-export { DEFAULT_SIZE as DEFAULT_SESSION_SIZE, VALID_SIZES as SESSION_SIZE_OPTIONS };
+export { VALID_SIZES as SESSION_SIZE_OPTIONS };

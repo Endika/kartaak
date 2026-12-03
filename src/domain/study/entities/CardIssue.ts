@@ -2,7 +2,7 @@ import { type ISODate, nowIso } from '@shared/utils/clock';
 import { newId } from '@shared/utils/ids';
 
 export type CardIssueType = 'incorrect' | 'confusing' | 'typo' | 'difficulty' | 'other';
-export type CardIssueStatus = 'pending' | 'resolved' | 'dismissed';
+type CardIssueStatus = 'pending' | 'resolved' | 'dismissed';
 
 export interface CardIssue {
   id: string;

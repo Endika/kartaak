@@ -10,7 +10,7 @@ import { type I18n, isLocale, LOCALE_LABELS, LOCALES } from '@shared/i18n';
 import type { PageContext } from '../AppRouter';
 import { appShell, escapeHtml } from '../components/Layout';
 
-export interface SettingsPageDeps {
+interface SettingsPageDeps {
   apiKeys: IApiKeyStorage;
   i18n: I18n;
   sounds: ISoundPlayer;

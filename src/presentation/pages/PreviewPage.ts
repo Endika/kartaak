@@ -7,7 +7,7 @@ import type { PageContext } from '../AppRouter';
 import { aiErrorMessage } from '../aiErrorMessage';
 import { appShell, escapeHtml } from '../components/Layout';
 
-export interface PreviewPageDeps {
+interface PreviewPageDeps {
   generatePreview: GenerateCardPreviewUseCase;
   generateFullStudy: GenerateFullStudyUseCase;
   i18n: I18n;
