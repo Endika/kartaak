@@ -29,6 +29,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@vite-pwa/assets-generator": "^1.0.4",
