@@ -3,55 +3,18 @@ name: CI
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  verify:
-    # Frozen: this display name is the required status check on main, so renaming
-    # it would leave every PR waiting on a context that can never report again.
-    name: Lint, typecheck, test, build
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
-
-      - name: Format check
-        run: npm run format:check
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Type check
-        run: npm run type:check
-
-      - name: Test
-        run: npm run test:run
-
-      - name: Mutation targets
-        id: targets
-        env:
-          BASE: origin/${{ github.base_ref }}
-        run: echo "files=$(scripts/mutation-targets.sh "$BASE")" >> "$GITHUB_OUTPUT"
-
-      - name: Mutation test the changed logic
-        if: steps.targets.outputs.files != ''
-        timeout-minutes: 75
-        env:
-          FILES: ${{ steps.targets.outputs.files }}
-        run: |
-          npm i --no-save @stryker-mutator/core@10.1.1 @stryker-mutator/vitest-runner@10.1.1
-          npx stryker run --mutate "$FILES"
-
-      - name: Build
-        run: npm run build
+  ci:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: Endika/.github/.github/workflows/web-ci.yml@v1
+    with:
+      mutation-timeout: 75
