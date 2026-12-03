@@ -13,7 +13,7 @@ import { appShell, escapeHtml } from '../components/Layout';
 import { MODEL_OPTIONS } from '../components/modelOptions';
 import { wireToggleGroup } from '../components/toggleGroup';
 
-export interface WorkflowPageDeps {
+interface WorkflowPageDeps {
   apiKeys: IApiKeyStorage;
   generatePreview: GenerateCardPreviewUseCase;
   i18n: I18n;

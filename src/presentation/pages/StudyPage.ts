@@ -17,7 +17,7 @@ import { openEditCardModal } from '../components/EditCardModal';
 import { appShell, escapeHtml } from '../components/Layout';
 import { openMarkIssueModal } from '../components/MarkIssueModal';
 
-export interface StudyPageDeps {
+interface StudyPageDeps {
   reviewCard: ReviewCardUseCase;
   editCard: EditCardUseCase;
   markCardIssue: MarkCardIssueUseCase;

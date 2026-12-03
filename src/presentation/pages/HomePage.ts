@@ -6,7 +6,7 @@ import type { I18n } from '@shared/i18n';
 import type { PageContext } from '../AppRouter';
 import { appShell, escapeHtml } from '../components/Layout';
 
-export interface HomePageDeps {
+interface HomePageDeps {
   studies: IStudyRepository;
   apiKeys: IApiKeyStorage;
   importStudy: ImportStudyUseCase;

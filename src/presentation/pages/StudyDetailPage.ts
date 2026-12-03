@@ -20,7 +20,7 @@ import { openResolveIssueModal } from '../components/ResolveIssueModal';
 import { renderStudyStats } from '../components/StudyStats';
 import { renderStudyDetailView } from './study-detail/view';
 
-export interface StudyDetailPageDeps {
+interface StudyDetailPageDeps {
   studies: IStudyRepository;
   renameStudy: RenameStudyUseCase;
   deleteStudy: DeleteStudyUseCase;

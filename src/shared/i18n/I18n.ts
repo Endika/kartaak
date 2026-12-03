@@ -5,12 +5,12 @@ import { en } from './messages/en';
 import { es } from './messages/es';
 import { eu } from './messages/eu';
 
-export type Messages = Record<string, string>;
+type Messages = Record<string, string>;
 
 const DICTS: Record<Locale, Messages> = { en, es, eu };
 const FALLBACK_LOCALE: Locale = 'en';
 
-export type Vars = Record<string, string | number>;
+type Vars = Record<string, string | number>;
 
 export class I18n {
   private locale: Locale;

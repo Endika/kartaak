@@ -67,7 +67,7 @@ export default defineConfig(({ command }) => ({
         autoUpdate: (value: number) => Math.floor(value),
         lines: 41,
         branches: 48,
-        functions: 44,
+        functions: 45,
         statements: 42,
       },
     },

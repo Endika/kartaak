@@ -10,7 +10,7 @@ import type { Draft } from './add-more-cards/draft';
 import { paintForm } from './add-more-cards/formView';
 import { paintPreview } from './add-more-cards/previewView';
 
-export interface AddMoreCardsPageDeps {
+interface AddMoreCardsPageDeps {
   studies: IStudyRepository;
   apiKeys: IApiKeyStorage;
   generatePreview: GenerateCardPreviewUseCase;

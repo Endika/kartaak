@@ -75,7 +75,3 @@ export function attachFlipBehavior(
     cardEl.removeEventListener('touchend', touchEnd);
   };
 }
-
-export function resetFlip(cardEl: HTMLElement): void {
-  cardEl.classList.remove('is-flipped');
-}
