@@ -88,10 +88,7 @@ export class EmptyAIResponseError extends TypedAIError {
 }
 
 export type GeminiAccessReason =
-  | 'serviceBlocked'
-  | 'serviceDisabled'
-  | 'billingDisabled'
-  | 'keyRestricted';
+  'serviceBlocked' | 'serviceDisabled' | 'billingDisabled' | 'keyRestricted';
 
 export class GeminiAccessError extends TypedAIError {
   constructor(
