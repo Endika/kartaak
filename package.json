@@ -28,7 +28,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@tailwindcss/postcss": "^4.3.5",
@@ -37,12 +37,12 @@
     "@vitest/coverage-v8": "^5.1.2",
     "fake-indexeddb": "^6.2.9",
     "husky": "^9.1.7",
-    "jsdom": "^31.2.0",
-    "knip": "^6.55.0",
-    "postcss": "^8.5.34",
+    "jsdom": "^31.3.0",
+    "knip": "^6.56.2",
+    "postcss": "^8.5.35",
     "tailwindcss": "^4.3.1",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2",
     "workbox-window": "^7.4.1"
