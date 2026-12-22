@@ -18,3 +18,15 @@ jobs:
     uses: Endika/.github/.github/workflows/web-ci.yml@v1
     with:
       mutation-timeout: 75
+      mutation-include: |
+        ^src/.*\.ts$
+      mutation-exclude: |
+        ^src/main\.ts$
+        ^src/bootstrap/
+        ^src/presentation/AppRouter\.ts$
+        ^src/presentation/components/(CardFlip|EditCardModal|Layout|MarkIssueModal|Modal|ResolveIssueModal|StudyStats|toggleGroup)\.ts$
+        ^src/presentation/pages/([A-Za-z]+Page|add-more-cards/(formView|previewView)|study-detail/view)\.ts$
+        /I[A-Z][A-Za-z]+\.ts$
+        /InMemory[A-Za-z]+\.ts$
+        ^src/infrastructure/audio/SoundPlayer\.ts$
+        ^src/shared/i18n/messages/
