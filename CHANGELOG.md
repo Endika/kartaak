@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.37](https://github.com/Endika/kartaak/compare/v0.0.36...v0.0.37) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump dev dependencies to clear security advisories ([b90259e](https://github.com/Endika/kartaak/commit/b90259e97431be1a86a7513635781419dd0fea79))
+
 ## [0.0.36](https://github.com/Endika/kartaak/compare/v0.0.35...v0.0.36) (2026-12-01)
 
 
